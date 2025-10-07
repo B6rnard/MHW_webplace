@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+    <div class="App">
+        <header class="App-header">
+            <!-- Navbar (reuse same as other templates) -->
+            <nav class="navbar">
+                <div class="nav-container">
+                    <a href="{{ url_for('home_page') }}" class="nav-logo">MHW</a>
+                    <ul class="nav-list">
+                        <li><a href="{{ url_for('home_page') }}">Home</a></li>
+                        <li><a href="{{ url_for('search_page') }}">Search</a></li>
+                        
+                        <li><a href="#about">Documentation</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <img src="{{ url_for('static', filename='MHW_logo.png') }}" class="App-logo" alt="logo" />
+            <h1>All Monsters — grouped by Type</h1>
+            <p>Browse the full monster list organized by species type.</p>
+
+            {% if not types %}
+                <p>No monsters found in the database.</p>
+            {% else %}
+                {# iterate types: types is an OrderedDict mapping Type -> [monster, ...] #}
+                {% for type_name, monsters in types.items() %}
+                    <section class="type-section" aria-labelledby="type-{{ loop.index }}">
+                        <h2 id="type-{{ loop.index }}">{{ type_name }}</h2>
+
+                        <div class="results-container">
+                            {% for m in monsters %}
+                                <article class="monster-card" aria-labelledby="monster-{{ m.MonsterID }}">
+                                    <header class="monster-header">
+                                        <h3 class="monster-name" id="monster-{{ m.MonsterID }}">{{ m.Name }}</h3>
+                                        <p class="monster-type">{{ m.Size }} – {{ m.Type }}</p>
+                                    </header>
+
+                                    {% if m.Attributes %}
+                                        <section class="monster-attributes" aria-label="attributes">
+                                            <div class="weaknesses">
+                                                <h4>Weaknesses</h4>
+                                                <ul>
+                                                    {% for attr in m.Attributes %}
+                                                        {% if attr.Relation == 'Weakness' %}
+                                                            <li class="attr-weakness">{{ attr.Name }}</li>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+
+                                            <div class="resistances">
+                                                <h4>Resistances</h4>
+                                                <ul>
+                                                    {% for attr in m.Attributes %}
+                                                        {% if attr.Relation == 'Resistance' %}
+                                                            <li class="attr-resistance">{{ attr.Name }}</li>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        </section>
+                                    {% else %}
+                                        <p style="opacity:0.8;">No attributes listed.</p>
+                                    {% endif %}
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endfor %}
+            {% endif %}
+        </header>
+    </div>
+</body>
+</html>

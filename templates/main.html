@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+    <div class="App">
+        <header class="App-header">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-container">
+                    <a href="{{ url_for('home_page') }}" class="nav-logo">MHW</a>
+                    <ul class="nav-list">
+                        
+                        <li><a href="{{ url_for('search_page') }}">Search</a></li>
+                        <li><a href="{{ url_for('list_page') }}">Full list</a></li>
+                        <li><a href="#about">Documentation</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Logo and heading -->
+            <img src="{{ url_for('static', filename='MHW_logo.png') }}" class="App-logo" alt="logo" />
+            <h1>Welcome to Monster Hunter: World DB</h1>
+            <p>Search by monsters, weaknesses, and resistances from MHW and Iceborne.</p>
+
+            <!-- Buttons -->
+            <div class="button-container">
+                <a href="{{ url_for('search_page') }}">
+                    <button class="App-button">Search for specific monster</button>
+                </a>
+                <a href="{{ url_for('list_page') }}">
+                    <button class="App-button">Full list of monsters</button>
+                </a>
+                <a href="#">
+                    <button class="App-button">Documentation</button>
+                </a>
+            </div>
+        </header>
+    </div>
+</body>
+</html>

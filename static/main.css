@@ -1,0 +1,404 @@
+/* ======================================================================
+   main.css — updated: centered nav buttons, small left logo, "scripture" text theme
+   ====================================================================== */
+
+/* ---------- Page background + overlay setup ---------- */
+body {
+    /* background image stored in /static/ */
+    background: url("/static/MHW_background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    /* serif/script fonts for an older, rougher theme (Google Fonts recommended) */
+    font-family: 'EB Garamond', 'Cinzel', Georgia, 'Times New Roman', serif;
+    color: #efe7dc; /* parchment-like text color */
+    position: relative; /* so ::before can be positioned relative to page */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-stroke: 0.02px rgba(0,0,0,0.02); /* subtle ink edge */
+}
+
+/* overlay sits above the background but below content to improve readability */
+/* warmer parchment tint to match an older theme */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(20,14,8,0.28), rgba(10,6,2,0.40));
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+/* Put app content above overlay */
+.App {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ======================================================================
+   Navbar (centered buttons + small logo left)
+   ====================================================================== */
+
+/* outer navbar */
+.navbar {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6); /* semi-transparent black */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    backdrop-filter: blur(2px); /* optional: adds a frosted glass effect */
+}
+
+
+/* container: keep relative so we can absolutely place the left logo */
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* center the nav-list */
+    padding: 12px 20px;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+/* small left logo: absolutely positioned to the left inside the nav-container */
+.nav-logo {
+    position: absolute;
+    left: 1px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #e6d98f;
+    font-weight: 700;
+    font-size: 0.95rem;
+    z-index: 2;
+}
+
+/* allow either an image or text logo inside .nav-logo */
+.nav-logo img {
+    width: 40px;    /* adjust this to change logo size */
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+
+/* central nav list — now centered due to nav-container justify-content:center */
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 16px;
+    align-items: center;
+    z-index: 2;
+}
+
+/* nav items styled like old buttons: small-caps, serif, slightly rough */
+.nav-list li {
+    margin: 0;
+}
+
+/* link style: aged parchment "button" */
+.nav-list li a {
+    color: #f7efe6;
+    text-decoration: none;
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 0.6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.01);
+    transition: transform 0.12s ease, color 0.18s ease, background 0.18s ease;
+    font-family: 'Cinzel', 'EB Garamond', Georgia, serif;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+
+/* hover / focus */
+.nav-list li a:hover,
+.nav-list li a:focus {
+    color: #1b2b2f; /* darker ink color on hover */
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(245,240,232,0.94));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* active link */
+.nav-list li a.active {
+    color: #1b2b2f;
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(245,240,232,0.98));
+    box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+}
+
+/* Visually reduce prominence of navbar shadow on very dark backgrounds */
+@media (prefers-color-scheme: dark) {
+    .navbar { box-shadow: 0 1px 6px rgba(0,0,0,0,8); }
+}
+
+/* ======================================================================
+   Page spacing and header
+   ====================================================================== */
+.App-header {
+    padding-top: 88px; /* nav is slimmer now */
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Big decorative app logo underneath (keeps previous site design) */
+.App-logo {
+    width: 300px;
+    height: auto;
+    margin: 20px 0;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+}
+
+/* Heading styles: more "scripture" feel */
+h1, h2, h3 {
+    font-family: 'EB Garamond', 'Cinzel', Georgia, serif;
+    color: #efe7dc;
+    margin: 12px 0;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+}
+
+/* bigger page headings */
+h1 {
+    font-size: 2.4rem;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    text-transform: none;
+}
+
+/* section headings */
+h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 28px;
+}
+
+/* small headings */
+h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* paragraph and body text tweaks for an older print style */
+p, li, label {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #efe7dc;
+    text-rendering: optimizeLegibility;
+}
+
+/* ======================================================================
+   Monster cards layout (unchanged mostly)
+   ====================================================================== */
+.results-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    padding-bottom: 40px;
+    box-sizing: border-box;
+}
+
+.monster-card {
+    background-color: rgba(8, 6, 4, 0.62); /* darker aged card */
+    padding: 15px 20px;
+    border-radius: 10px;
+    width: 300px;
+    color: #efe7dc;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.monster-card:hover,
+.monster-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+}
+
+/* Monster header */
+.monster-header {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 10px;
+}
+
+.monster-name {
+    margin: 0;
+    font-size: 1.18rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.monster-type {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #d8d0c6;
+}
+
+/* Attributes */
+.monster-attributes {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.monster-attributes > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.monster-attributes h4 {
+    margin: 0 0 6px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 4px;
+}
+
+.monster-attributes ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.monster-attributes li {
+    font-size: 0.95rem;
+    padding: 2px 0;
+}
+
+/* Weaknesses / Resistance color hints */
+.attr-weakness { color: #ff9b8a; font-weight: 700; }
+.attr-resistance { color: #9be3b7; font-weight: 700; }
+
+/* ======================================================================
+   Form styling
+   ====================================================================== */
+form input[type="text"] {
+    padding: 10px;
+    width: 250px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background-color: rgba(0, 0, 0, 0.62);
+    color: #efe7dc;
+    outline: none;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+form input[type="text"]::placeholder {
+    color: rgba(255,255,255,0.65);
+}
+
+form input[type="text"]:focus {
+    border-color: rgba(255,204,0,0.9);
+    box-shadow: 0 0 0 4px rgba(255,204,0,0.06);
+}
+
+/* Search button */
+form button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    background-color: #7aa25c;
+    color: #08120b;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+    margin-left: 8px;
+}
+
+form button:hover,
+form button:focus {
+    background-color: #5f8a40;
+    transform: translateY(-2px);
+}
+
+/* ======================================================================
+   Buttons used on home page
+   ====================================================================== */
+.button-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.App-button {
+    padding: 15px 30px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #003b62;
+    color: #efe7dc;
+    font-weight: 700;
+    transition: background-color 0.22s ease, transform 0.12s ease;
+}
+
+.App-button:hover,
+.App-button:focus {
+    background-color: #02568f;
+    transform: translateY(-3px);
+}
+
+/* ======================================================================
+   Small screens / responsive tweaks
+   ====================================================================== */
+@media (max-width: 880px) {
+    .nav-container {
+        padding: 8px 12px;
+        justify-content: center;
+    }
+
+    .nav-logo {
+        left: 12px;
+    }
+
+    .nav-list {
+        gap: 10px;
+        transform: translateY(0);
+        /* allow horizontal scroll if buttons overflow */
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .App-logo {
+        width: 160px;
+    }
+
+    .monster-card {
+        width: calc(100% - 48px); /* card fills most of the small screen */
+        max-width: 520px;
+    }
+
+    form input[type="text"] {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+/* ======================================================================
+   Utility helpers (if needed)
+   ====================================================================== */
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

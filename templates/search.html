@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Python med flask og sqlite3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+
+<body>
+    <div class="App">
+        <header class="App-header">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-container">
+                    <a href="{{ url_for('home_page') }}" class="nav-logo">MHW</a>
+                    <ul class="nav-list">
+                        <li><a href="{{ url_for('home_page') }}">Home</a></li>
+                        
+                        <li><a href="{{ url_for('list_page') }}">Full list</a></li>
+                        <li><a href="#contact"></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <img src="{{ url_for('static', filename='MHW_logo.png') }}" class="App-logo" alt="logo" />
+            <h1>Monster Hunter World: Search</h1>
+
+            <form method="post" action="">
+                <input type="text" name="search_term" placeholder="Search monster or element..." required>
+                <button type="submit">Search</button>
+            </form>
+
+            <!-- Search Results -->
+            <h2>Search Results</h2>
+            {% if not members.members %}
+                <p>No results found.</p>
+            {% else %}
+                <div class="results-container">
+                    {% for m in members.members %}
+                        <article class="monster-card">
+                            <header class="monster-header">
+                                <h3 class="monster-name">{{ m.Name }}</h3>
+                                <p class="monster-type">{{ m.Size }} – {{ m.Type }}</p>
+                            </header>
+                            {% if m.Attributes %}
+                                <section class="monster-attributes">
+                                    <div class="weaknesses">
+                                        <h4>Weaknesses</h4>
+                                        <ul>
+                                            {% for attr in m.Attributes %}
+                                                {% if attr.Relation == 'Weakness' %}
+                                                    <li>{{ attr.Name }}</li>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    <div class="resistances">
+                                        <h4>Resistances</h4>
+                                        <ul>
+                                            {% for attr in m.Attributes %}
+                                                {% if attr.Relation == 'Resistance' %}
+                                                    <li>{{ attr.Name }}</li>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </section>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </header>
+    </div>
+</body>
+</html>
